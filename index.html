@@ -80,9 +80,9 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.7)}
 .data{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.data .btn{background:none;color:var(--mute);border:1px solid var(--line);font-weight:500;font-size:13px;padding:9px 13px}
 .fab{position:fixed;right:max(18px,calc((100vw - var(--w))/2 + 18px));bottom:calc(98px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:20px;background:var(--grad);color:#062018;display:grid;place-items:center;border:0;box-shadow:0 10px 30px #36D6A055;z-index:30;transition:transform .2s}
 .fab:active{transform:scale(.9)}.fab .ic{width:26px;height:26px;stroke-width:2}
-.nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),calc(var(--w) - 24px));display:grid;grid-template-columns:repeat(5,1fr);background:#1D2939ea;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;padding:6px;z-index:40}
+.nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),calc(var(--w) - 24px));display:grid;grid-template-columns:repeat(6,1fr);background:#1D2939ea;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;padding:6px;z-index:40}
 .nav button{position:relative;z-index:1;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:8px 0 7px;color:var(--mute);font-size:11px;transition:color .25s}.nav button.on{color:var(--acc)}.nav .ic{width:22px;height:22px}
-.nav i{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:18px;background:#36D6A01c;transition:transform .42s cubic-bezier(.2,.8,.2,1);transform:translateX(calc(var(--i)*100%))}
+.nav i{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/6);border-radius:18px;background:#36D6A01c;transition:transform .42s cubic-bezier(.2,.8,.2,1);transform:translateX(calc(var(--i)*100%))}
 .period{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px}.period b{font-size:16px;font-weight:600}
 .sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.sum3>div{min-width:0}.sum3 .label{font-size:12px}.sum3 b{display:block;font-size:17px;font-weight:650;overflow-wrap:anywhere;margin:2px 0}.sum3 small{font-size:12px}
 .legendrow{display:flex;gap:16px;margin-top:12px;font-size:12.5px;color:var(--mute)}.legendrow i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
@@ -136,13 +136,26 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.7)}
 #iHint{min-height:20px;margin-top:10px;font-size:13px;color:var(--acc2)}
 .buys{padding:0 0 10px 54px;display:grid}.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);padding:9px 0;border-top:1px dashed var(--line);cursor:pointer}.buy b{color:var(--text);font-weight:600;white-space:nowrap}
 .buyacts{display:flex;justify-content:space-between;align-items:center;padding-top:8px}.link.dng{color:var(--out)}
-.nav button{font-size:10.5px}
+.nav button{font-size:10px}.nav .ic{width:21px;height:21px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:#ffffff12;color:var(--mute)}
+.badge.over{background:#FF7A8A22;color:var(--out)}.badge.warn{background:#FFC85722;color:var(--warn)}.badge.ok{background:#36D6A022;color:var(--acc)}
+.dsum{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dsum>div{min-width:0}.dv{font-size:22px;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}.dv small{font-size:.58em;color:var(--mute)}
+.dnext{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--field);border-radius:14px;margin-top:10px;font-size:14px}.swrow small{display:block;color:var(--mute);font-size:12px;margin-top:1px}
+.swrow input{-webkit-appearance:none;appearance:none;width:46px;height:28px;border-radius:14px;background:#ffffff1f;position:relative;transition:background .25s;flex:none;border:0;outline:0;cursor:pointer}
+.swrow input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.swrow input:checked{background:var(--acc)}.swrow input:checked::after{transform:translateX(18px)}
+.lbl{display:grid;gap:6px;font-size:13px;color:var(--mute)}.lbl span{color:var(--mute);font-size:12px}
+.kv{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.kv>span{color:var(--mute)}.kv b{font-weight:550;text-align:right;overflow-wrap:anywhere}.kv.pay b{margin-left:auto}
+.sub{font-size:14px;font-weight:600;margin:18px 0 4px}.ddtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.payform{margin-top:14px}
+.dacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.debtc{cursor:pointer;transition:transform .15s}.debtc:active{transform:scale(.985)}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gAcc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36D6A0"/><stop offset="1" stop-color="#4FB3FF"/></linearGradient></defs></svg>
 
-<div class="splash" id="splash"><svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><path d="M18 41l9-10 7 6 12-15"/></svg><b>SpendWise</b><small>Paranı akıllıca yönet</small></div>
+<div class="splash" id="splash"><svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><path d="M18 41l9-10 7 6 12-15"/></svg><b>Gelir Gider</b><small>Paranı akıllıca yönet</small></div>
 
 <div class="shell" id="app" hidden>
   <header class="top"><div class="hi"><small id="hiSub"></small><b id="hello">Merhaba</b></div><button class="iconbtn" id="lockBtn" aria-label="Kilitle"></button></header>
@@ -150,6 +163,7 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.7)}
   <section class="view" data-view="home">
     <div class="card hero"><div class="label">Toplam bakiye</div><div class="big" id="heroBal">₺0<small>,00</small></div><div class="pill" id="heroNet"></div></div>
     <div class="card invc" id="invCard" data-go="inv"><span class="tilec" id="icInv" style="background:#4FB3FF1f;color:var(--acc2)"></span><div style="flex:1;min-width:0"><div class="label">Toplam yatırım</div><div class="big2" id="invCardVal">₺0<small>,00</small></div></div><div class="label" id="invCardSub" style="text-align:right"></div></div>
+    <div class="card debtc" id="debtCard" data-go="debt"><div class="dsum"><div><div class="label">Alacağım</div><div class="dv in" id="hAl">₺0<small>,00</small></div></div><div><div class="label">Vereceğim</div><div class="dv out" id="hVe">₺0<small>,00</small></div></div></div><div class="dnext" id="hNext"></div></div>
     <div class="two">
       <div class="card stat"><div class="sh"><span class="tilec i" id="icIn"></span><span class="label">Gelir · bu ay</span></div><b id="stInc"></b><small id="stIncD"></small></div>
       <div class="card stat"><div class="sh"><span class="tilec o" id="icOut"></span><span class="label">Gider · bu ay</span></div><b id="stOut"></b><small id="stOutD"></small></div>
@@ -198,6 +212,19 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.7)}
     <div class="card"><div class="ct"><h3>Ürünlerim</h3><span class="label" id="invCnt"></span></div><div id="invList"></div></div>
   </section>
 
+  <section class="view" data-view="debt" hidden>
+    <div class="ct big-title"><h2>Borçlar</h2><button class="btn pri small" id="debtNew"></button></div>
+    <div class="two">
+      <div class="card stat"><div class="sh"><span class="tilec i" id="icAl"></span><span class="label">Alacağım</span></div><b id="dAl"></b><small id="dAlN"></small></div>
+      <div class="card stat"><div class="sh"><span class="tilec o" id="icVe"></span><span class="label">Vereceğim</span></div><b id="dVe"></b><small id="dVeN"></small></div>
+    </div>
+    <div class="pill" id="dNet" style="margin:0 0 14px"></div>
+    <div class="card" id="dUrgCard" hidden><div class="ct"><h3>Yaklaşan ve geciken</h3><span class="label">3 gün içinde</span></div><div id="dUrg"></div></div>
+    <div class="seg" id="dFType" style="--n:3;--i:0"><i></i><button class="on" data-v="all">Tümü</button><button data-v="alacak">Alacak</button><button data-v="verecek">Verecek</button></div>
+    <div class="seg" id="dFState" style="--n:2;--i:0"><i></i><button class="on" data-v="open">Aktif</button><button data-v="closed">Kapanan</button></div>
+    <div class="card"><div id="dList"></div></div>
+  </section>
+
   <button class="fab" id="fab" aria-label="Yeni işlem"></button>
   <nav class="nav" id="nav" style="--i:0"><i></i>
     <button class="on" data-v="home"><span data-i="home"></span>Ana sayfa</button>
@@ -205,6 +232,7 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.7)}
     <button data-v="ana"><span data-i="chart"></span>Analiz</button>
     <button data-v="bud"><span data-i="target"></span>Bütçe</button>
     <button data-v="inv"><span data-i="trend"></span>Yatırım</button>
+    <button data-v="debt"><span data-i="swap"></span>Borçlar</button>
   </nav>
 </div>
 
@@ -231,6 +259,28 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.7)}
   <div class="costbox"><span class="label">Bu alımın maliyeti</span><b id="iCost">₺0,00</b></div>
   <div id="iHint"></div>
   <div class="formbtns"><button class="btn dng" id="iDel" type="button" hidden>Sil</button><button class="btn pri" id="iSave" type="button" style="flex:1">Ekle</button></div>
+</div>
+
+<div class="sheet" id="dSheet" role="dialog" aria-modal="true" aria-label="Borç">
+  <div class="grab"></div>
+  <div class="ct"><h3 id="dTitle">Yeni kayıt</h3><button class="iconbtn sm" id="dClose" aria-label="Kapat"></button></div>
+  <div class="seg" id="dSeg" style="--n:2;--i:0"><i></i><button type="button" data-v="alacak" class="on">Alacağım</button><button type="button" data-v="verecek">Vereceğim</button></div>
+  <div class="amtin"><span>₺</span><input id="dAmt" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Tutar"></div>
+  <div class="fgrid">
+    <input id="dPerson" class="field" type="text" maxlength="40" placeholder="Kişi (ör. Ahmet)" autocomplete="off" list="dNames">
+    <label class="lbl">Borç tarihi<input id="dDate" class="field" type="date"></label>
+    <label class="lbl"><b id="dDueLbl" style="font-weight:500">Ne zaman alacaksın?</b><input id="dDue" class="field" type="date"></label>
+    <div class="chips" id="dQuick"><button type="button" class="chip" data-q="7">1 hafta</button><button type="button" class="chip" data-q="14">2 hafta</button><button type="button" class="chip" data-q="30">1 ay</button><button type="button" class="chip" data-q="eom">Ay sonu</button><button type="button" class="chip" data-q="none">Vade yok</button></div>
+    <input id="dNote" class="field" type="text" maxlength="80" placeholder="Not (isteğe bağlı)" autocomplete="off">
+  </div>
+  <datalist id="dNames"></datalist>
+  <label class="swrow" id="dLinkRow"><span>Bakiyeye de işle<small id="dLinkSub"></small></span><input type="checkbox" id="dLink"></label>
+  <div class="formbtns"><button class="btn pri" id="dSave" type="button" style="flex:1">Kaydet</button></div>
+</div>
+<div class="sheet" id="dDet" role="dialog" aria-modal="true" aria-label="Borç detayı">
+  <div class="grab"></div>
+  <div class="ct"><h3 id="ddTitle"></h3><button class="iconbtn sm" id="ddClose" aria-label="Kapat"></button></div>
+  <div id="ddBody"></div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -293,7 +343,8 @@ const ICONS = {
   plus: '<path d="M12 5v14M5 12h14"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', chevL: '<path d="M15 6l-6 6 6 6"/>', chevR: '<path d="M9 6l6 6-6 6"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>', arrowUp: '<path d="M12 19V5M6 11l6-6 6 6"/>', arrowDown: '<path d="M12 5v14M6 13l6 6 6-6"/>',
-  check: '<path d="M5 12l5 5 9-10"/>', alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.4"/>', inbox: '<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>',
+  check: '<path d="M5 12l5 5 9-10"/>', swap: '<path d="M7 4L3 8l4 4M3 8h14"/><path d="M17 20l4-4-4-4M21 16H7"/>', cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  send: '<path d="M4 12l16-8-6 16-3-6z"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.4"/>', inbox: '<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>',
   cart: '<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/>',
   bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', bus: '<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>',
   film: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z"/>', heart: '<path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',
@@ -311,7 +362,7 @@ const catInfo = (type, name) => (CATS[type] || CATS.gider).find(c => c[0] === na
 const tile = (type, name) => { const c = catInfo(type, name); return `<div class="tile" style="background:${c[2]}22;color:${c[2]}">${ic(c[1])}</div>`; };
 
 /* ---- Veri ---- */
-const KEY = 'gelirgider.v1', INVKEY = 'gelirgider.inv.v1', BKEY = 'gelirgider.budget.v1', AKEY = 'gelirgider.auth.v1', LKEY = 'gelirgider.lock.v1';
+const KEY = 'gelirgider.v1', INVKEY = 'gelirgider.inv.v1', BKEY = 'gelirgider.budget.v1', AKEY = 'gelirgider.auth.v1', LKEY = 'gelirgider.lock.v1', DKEY = 'gelirgider.debt.v1';
 try { localStorage.removeItem('gelirgider.stm.v1'); localStorage.removeItem('gelirgider.merch.v1'); } catch (e) {}
 const cleanTx = a => (Array.isArray(a) ? a : []).filter(t => t && (t.type === 'gelir' || t.type === 'gider') && +t.amount > 0 && isDate(t.date))
   .map(t => ({ id: t.id || Date.now() + Math.random(), type: t.type, amount: +t.amount, category: String(t.category || 'Diğer'), date: t.date, note: String(t.note || '') }));
@@ -346,6 +397,16 @@ let inv = [];
 try { inv = normInv(JSON.parse(localStorage.getItem(INVKEY))); } catch (e) { inv = []; }
 const saveInv = () => { try { localStorage.setItem(INVKEY, JSON.stringify(inv)); } catch (e) {} };
 if (inv.length) saveInv();
+function cleanDebts(a) {
+  return (Array.isArray(a) ? a : []).filter(d => d && (d.type === 'alacak' || d.type === 'verecek') && +d.amount > 0 && String(d.person || '').trim()).map(d => ({
+    id: d.id || uid(), type: d.type, person: String(d.person).trim().slice(0, 40), amount: +d.amount, date: isDate(d.date) ? d.date : today(), due: isDate(d.due) ? d.due : '',
+    note: String(d.note || '').slice(0, 80), txId: d.txId || null,
+    pays: (Array.isArray(d.pays) ? d.pays : []).filter(p => p && +p.amount > 0).map(p => ({ id: p.id || uid(), amount: +p.amount, date: isDate(p.date) ? p.date : today(), txId: p.txId || null }))
+  }));
+}
+let debts = [];
+try { debts = cleanDebts(JSON.parse(localStorage.getItem(DKEY))); } catch (e) { debts = []; }
+const saveD = () => { try { localStorage.setItem(DKEY, JSON.stringify(debts)); } catch (e) {} };
 
 /* ---- Yardımcılar ---- */
 let toastT;
@@ -469,6 +530,7 @@ function renderHome() {
   $('stOutD').innerHTML = de.t ? `<span class="${de.c}">${de.t}</span> geçen aya göre` : 'Geçen ay veri yok';
   const it = invTotal(); tweenMoney($('invCardVal'), it); $('invCardVal').classList.toggle('sm', money.format(it).length > 12);
   $('invCardSub').innerHTML = inv.length ? 'Tüm zamanlar<br>' + inv.length + ' ürün' : 'Henüz yok';
+  renderHomeDebt();
   // son 6 ay harcama
   const n = new Date(), months = [];
   for (let i = 5; i >= 0; i--) { const d = new Date(n.getFullYear(), n.getMonth() - i, 1); months.push({ k: iso(d).slice(0, 7), d }); }
@@ -684,15 +746,172 @@ $('invList').onclick = async e => {
 };
 ['iLot', 'iPrice'].forEach(id => $(id).addEventListener('input', invCost)); $('iName').addEventListener('input', invHint);
 
+/* ---- Borçlar (alacak / verecek) ---- */
+const paidOf = d => Math.round(d.pays.reduce((s, p) => s + p.amount, 0) * 100) / 100;
+const remOf = d => Math.max(0, Math.round((d.amount - paidOf(d)) * 100) / 100);
+const findD = id => debts.find(d => String(d.id) === String(id));
+const fmtShort = s => pd(s).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' });
+function dueInfo(d) {
+  if (remOf(d) <= 0) return { days: 9e9, cls: 'ok', text: 'Kapandı' };
+  if (!d.due) return { days: 9e8, cls: '', text: 'Vade yok' };
+  const days = Math.round((pd(d.due) - pd(today())) / 864e5);
+  if (days < 0) return { days, cls: 'over', text: Math.abs(days) + ' gün gecikti' };
+  if (days === 0) return { days, cls: 'warn', text: 'Bugün' };
+  if (days === 1) return { days, cls: 'warn', text: 'Yarın' };
+  return { days, cls: days <= 3 ? 'warn' : '', text: days + ' gün kaldı' };
+}
+const byDue = (a, b) => dueInfo(a).days - dueInfo(b).days || remOf(b) - remOf(a);
+function addTx(type, amount, category, date, note) { const id = Date.now() + Math.random(); tx.push({ id, type, amount, category, date, note }); save(); return id; }
+function debtRow(d) {
+  const rem = remOf(d), di = dueInfo(d), al = d.type === 'alacak', col = al ? '#36D6A0' : '#FF7A8A', c = (al ? '+' : '−') + money.format(rem || d.amount), pct = d.amount ? paidOf(d) / d.amount * 100 : 0;
+  return `<div class="row" data-d="${d.id}"><div class="tile" style="background:${col}22;color:${col};font-weight:700;font-size:16px">${esc(d.person.charAt(0).toLocaleUpperCase('tr'))}</div><div class="info"><b>${esc(d.person)}</b><small><span class="badge ${di.cls}">${di.text}</span>${d.due ? ' · ' + pd(d.due).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }) : ''}</small>${pct > 0 && rem > 0 ? `<div class="pbar" style="--p:${pct}%;height:5px;margin-top:7px"><i></i></div>` : ''}</div><div class="amt ${al ? 'in' : 'out'} ${sz(c)}" ${rem ? '' : 'style="opacity:.5"'}>${c}</div></div>`;
+}
+const df = { type: 'all', state: 'open' };
+function renderDebt() {
+  const act = debts.filter(d => remOf(d) > 0), al = act.filter(d => d.type === 'alacak'), ve = act.filter(d => d.type === 'verecek');
+  const sal = al.reduce((s, d) => s + remOf(d), 0), sve = ve.reduce((s, d) => s + remOf(d), 0), net = sal - sve;
+  $('dAl').innerHTML = moneyHTML(sal); $('dVe').innerHTML = moneyHTML(sve);
+  $('dAlN').textContent = al.length + ' kayıt'; $('dVeN').textContent = ve.length + ' kayıt';
+  $('dNet').className = 'pill ' + (net >= 0 ? 'up' : 'down');
+  $('dNet').innerHTML = ic(net >= 0 ? 'arrowUp' : 'arrowDown', 15) + 'Net durum ' + (net >= 0 ? '+' : '−') + money.format(Math.abs(net));
+  const urg = act.filter(d => d.due && dueInfo(d).days <= 3).sort(byDue);
+  $('dUrgCard').hidden = !urg.length; $('dUrg').innerHTML = urg.map(debtRow).join('');
+  const rows = debts.filter(d => (df.type === 'all' || d.type === df.type) && (df.state === 'open' ? remOf(d) > 0 : remOf(d) <= 0))
+    .sort(df.state === 'open' ? byDue : (a, b) => (b.pays.length ? b.pays[b.pays.length - 1].date : b.date).localeCompare(a.pays.length ? a.pays[a.pays.length - 1].date : a.date));
+  $('dList').innerHTML = rows.length ? rows.map(debtRow).join('') : `<div class="empty">${ic('inbox')}<span>${df.state === 'open' ? 'Aktif alacak ya da borç yok. + ile ekle.' : 'Kapanan kayıt yok.'}</span></div>`;
+}
+function renderHomeDebt() {
+  const act = debts.filter(d => remOf(d) > 0), sal = act.filter(d => d.type === 'alacak').reduce((s, d) => s + remOf(d), 0), sve = act.filter(d => d.type === 'verecek').reduce((s, d) => s + remOf(d), 0);
+  $('hAl').innerHTML = moneyHTML(sal); $('hVe').innerHTML = moneyHTML(sve);
+  $('hAl').classList.toggle('sm', money.format(sal).length > 11); $('hVe').classList.toggle('sm', money.format(sve).length > 11);
+  const nx = act.filter(d => d.due).sort(byDue)[0];
+  if (nx) { const di = dueInfo(nx); $('hNext').innerHTML = `<span class="badge ${di.cls}">${di.text}</span><span>${esc(nx.person)} · ${money.format(remOf(nx))} · ${nx.type === 'alacak' ? 'alacak' : 'verecek'}</span>`; }
+  else $('hNext').textContent = act.length ? 'Vadesi girilmiş kayıt yok' : 'Alacak ve borçlarını takip et · dokun, ekle';
+}
+/* form */
+let dType = 'alacak', dEditId = null;
+const addDays = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return iso(d); };
+function setDType(t) {
+  dType = t; setSeg($('dSeg'), t === 'alacak' ? 0 : 1);
+  $('dDueLbl').textContent = t === 'alacak' ? 'Ne zaman alacaksın?' : 'Ne zaman vereceksin?';
+  $('dLinkSub').textContent = t === 'alacak' ? 'Verdiğin para gider olarak düşer' : 'Aldığın para gelir olarak eklenir';
+}
+function openDebt(d) {
+  dEditId = d ? d.id : null; setDType(d ? d.type : 'alacak');
+  $('dAmt').value = d ? fmtNum(d.amount) : ''; $('dPerson').value = d ? d.person : ''; $('dDate').value = d ? d.date : today(); $('dDue').value = d ? d.due : ''; $('dNote').value = d ? d.note : '';
+  $('dTitle').textContent = d ? 'Kaydı düzenle' : 'Yeni kayıt'; $('dLinkRow').hidden = !!d; $('dLink').checked = false;
+  $('dNames').innerHTML = [...new Set(debts.map(x => x.person))].map(n => `<option value="${esc(n)}">`).join('');
+  $('sheetBg').classList.add('open'); $('dSheet').classList.add('open');
+  if (!d) setTimeout(() => $('dAmt').focus({ preventScroll: true }), 380);
+}
+$('dSeg').onclick = e => { const b = e.target.closest('button'); if (b) setDType(b.dataset.v); };
+$('dQuick').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const q = b.dataset.q, base = isDate($('dDate').value) ? $('dDate').value : today();
+  if (q === 'none') $('dDue').value = ''; else if (q === 'eom') { const d = pd(base); $('dDue').value = iso(new Date(d.getFullYear(), d.getMonth() + 1, 0)); } else $('dDue').value = addDays(base, +q);
+};
+$('dSave').onclick = () => {
+  const person = $('dPerson').value.trim().slice(0, 40), amount = parseMoney($('dAmt').value), date = $('dDate').value, due = $('dDue').value, note = $('dNote').value.trim();
+  if (!person) { toast('Kişi adını yaz', true); $('dPerson').focus(); return; }
+  if (!(amount > 0)) { toast('Tutarı gir', true); $('dAmt').focus(); return; }
+  if (!isDate(date)) { toast('Borç tarihini seç', true); return; }
+  if (due && !isDate(due)) { toast('Vade tarihi geçersiz', true); return; }
+  const amt = Math.round(amount * 100) / 100;
+  if (dEditId) {
+    const d = findD(dEditId); if (!d) return;
+    if (amt < paidOf(d) - 0.004) { toast('Tutar, ödenen ' + money.format(paidOf(d)) + ' tutarından az olamaz', true); return; }
+    Object.assign(d, { type: dType, person, amount: amt, date, due, note });
+  } else {
+    const d = { id: uid(), type: dType, person, amount: amt, date, due, note, txId: null, pays: [] };
+    if ($('dLink').checked) d.txId = addTx(dType === 'alacak' ? 'gider' : 'gelir', amt, 'Diğer', date, (dType === 'alacak' ? 'Borç verildi: ' : 'Borç alındı: ') + person);
+    debts.push(d);
+  }
+  saveD(); closeSheet(); render(); toast('Kaydedildi');
+};
+/* detay */
+let detId = null;
+function openDetail(id) { detId = id; renderDetail(); $('sheetBg').classList.add('open'); $('dDet').classList.add('open'); }
+function renderDetail() {
+  const d = findD(detId); if (!d) { closeSheet(); return; }
+  const rem = remOf(d), paid = paidOf(d), di = dueInfo(d), al = d.type === 'alacak';
+  $('ddTitle').textContent = d.person;
+  $('ddBody').innerHTML = `<div class="ddtop"><div><div class="label">${rem > 0 ? 'Kalan' : 'Tamamlandı'}</div><div class="big" style="font-size:36px;margin:2px 0 10px">${moneyHTML(rem > 0 ? rem : d.amount)}</div></div><span class="badge ${di.cls}">${di.text}</span></div>
+    <div class="pbar" style="--p:${d.amount ? Math.min(100, paid / d.amount * 100) : 0}%;margin-bottom:8px"><i></i></div>
+    <div class="kv"><span>Tür</span><b class="${al ? 'in' : 'out'}">${al ? 'Alacağım' : 'Vereceğim'}</b></div>
+    <div class="kv"><span>Toplam tutar</span><b>${money.format(d.amount)}</b></div>
+    <div class="kv"><span>${al ? 'Tahsil edilen' : 'Ödenen'}</span><b>${money.format(paid)}</b></div>
+    <div class="kv"><span>Borç tarihi</span><b>${fmtShort(d.date)}</b></div>
+    <div class="kv"><span>${al ? 'Alacağım tarih' : 'Vereceğim tarih'}</span><b>${d.due ? fmtShort(d.due) : '—'}</b></div>
+    ${d.note ? `<div class="kv"><span>Not</span><b>${esc(d.note)}</b></div>` : ''}
+    <div class="sub">${al ? 'Tahsilatlar' : 'Ödemeler'}</div>
+    ${d.pays.length ? d.pays.map(p => `<div class="kv pay"><span>${fmtShort(p.date)}${p.txId ? ' · bakiyeye işlendi' : ''}</span><b>${money.format(p.amount)}</b><button class="iconbtn sm" data-delpay="${p.id}" aria-label="Sil">${ic('x', 16)}</button></div>`).join('') : '<div class="label" style="padding:2px 0 6px">Henüz kayıt yok.</div>'}
+    ${rem > 0 ? `<div class="payform"><div class="two" style="margin:0"><input id="pAmt" class="field" type="text" inputmode="decimal" autocomplete="off" placeholder="Tutar (₺)" aria-label="Tutar"><input id="pDate" class="field" type="date" value="${today()}" aria-label="Tarih"></div>
+      <label class="swrow"><span>Bakiyeye de işle<small>${al ? 'Gelir olarak kaydedilir' : 'Gider (Borç) olarak kaydedilir'}</small></span><input type="checkbox" id="pLink"></label>
+      <div class="formbtns"><button class="btn pri" style="flex:1" data-act="pay">${al ? 'Tahsilat ekle' : 'Ödeme ekle'}</button><button class="btn" data-act="full">Kalanı kapat</button></div></div>` : ''}
+    <div class="dacts">${al && rem > 0 ? `<button class="btn small" data-act="remind">${ic('send', 16)} Hatırlat</button>` : ''}${d.due && rem > 0 ? `<button class="btn small" data-act="ics">${ic('cal', 16)} Takvime ekle</button>` : ''}<button class="btn small" data-act="edit">${ic('edit', 16)} Düzenle</button><button class="btn small dng" data-act="del">${ic('trash', 16)} Sil</button></div>`;
+  if ($('pAmt')) attachMoney($('pAmt'), 2);
+}
+function addPay(d, amount, date, link) {
+  const rem = remOf(d);
+  if (!(amount > 0)) { toast('Tutarı gir', true); return; }
+  if (amount > rem + 0.004) { toast('Kalan tutardan fazla (' + money.format(rem) + ')', true); return; }
+  const p = { id: uid(), amount: Math.round(amount * 100) / 100, date: isDate(date) ? date : today(), txId: null };
+  if (link) p.txId = addTx(d.type === 'alacak' ? 'gelir' : 'gider', p.amount, d.type === 'alacak' ? 'Diğer' : 'Borç', p.date, d.person + (d.type === 'alacak' ? ' · tahsilat' : ' · borç ödemesi'));
+  d.pays.push(p); saveD(); renderDetail(); render();
+  toast(remOf(d) <= 0 ? 'Tamamen kapandı' : 'Kaydedildi');
+}
+const esc2 = s => String(s).replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+function icsFile(d) {
+  const ds = d.due.replace(/-/g, ''), nx = addDays(d.due, 1).replace(/-/g, ''), al = d.type === 'alacak', txt = (al ? d.person + ' · alacak ' : d.person + ' · borç ') + money.format(remOf(d)), stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const ev = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GelirGider//TR', 'BEGIN:VEVENT', 'UID:' + String(d.id).replace(/\W/g, '') + '@gelirgider', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + ds, 'DTEND;VALUE=DATE:' + nx,
+    'SUMMARY:' + esc2((al ? 'Alacak vadesi: ' : 'Borç vadesi: ') + txt), 'DESCRIPTION:' + esc2(d.note || ''), 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Yarın vade günü', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  download('vade-' + d.person.replace(/[^\p{L}\d]+/gu, '-') + '.ics', 'text/calendar;charset=utf-8', ev);
+}
+async function remindMsg(d) {
+  const text = 'Merhaba ' + d.person + ', ' + money.format(remOf(d)) + ' tutarındaki alacağımın ' + (d.due ? fmtShort(d.due) + ' tarihindeki vadesini ' : 'ödemesini ') + 'hatırlatmak istedim. Müsait olduğunda dönebilir misin? Teşekkürler.';
+  try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text); toast('Mesaj kopyalandı, istediğin yere yapıştır'); } catch (e) { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); }
+}
+$('ddBody').onclick = async e => {
+  const d = findD(detId); if (!d) return;
+  const dp = e.target.closest('[data-delpay]');
+  if (dp) {
+    const p = d.pays.find(x => String(x.id) === dp.dataset.delpay); if (!p || !(await ask('Bu kayıt silinsin mi?' + (p.txId ? ' Bakiyeye işlenen işlem de silinir.' : '')))) return;
+    if (p.txId) { tx = tx.filter(t => t.id !== p.txId); save(); }
+    d.pays = d.pays.filter(x => x !== p); saveD(); renderDetail(); render(); return;
+  }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'pay') addPay(d, parseMoney($('pAmt').value), $('pDate').value, $('pLink').checked);
+  else if (a === 'full') addPay(d, remOf(d), $('pDate').value, $('pLink').checked);
+  else if (a === 'remind') remindMsg(d);
+  else if (a === 'ics') icsFile(d);
+  else if (a === 'edit') { closeSheet(); openDebt(d); }
+  else if (a === 'del') {
+    const linked = [d.txId, ...d.pays.map(p => p.txId)].filter(Boolean);
+    if (!(await ask('"' + d.person + '" kaydı silinsin mi?' + (linked.length ? ' Bakiyeye işlenen ' + linked.length + ' işlem de silinir.' : '')))) return;
+    if (linked.length) { tx = tx.filter(t => !linked.includes(t.id)); save(); }
+    debts = debts.filter(x => x !== d); saveD(); closeSheet(); render(); toast('Kayıt silindi');
+  }
+};
+function debtToast() {
+  const u = debts.filter(d => remOf(d) > 0 && d.due && dueInfo(d).days <= 3), over = u.filter(d => dueInfo(d).days < 0).length;
+  if (!u.length) return;
+  toast(over ? over + ' kaydın vadesi geçti' + (u.length > over ? ', ' + (u.length - over) + ' kayıt yaklaşıyor' : '') : u.length + ' kaydın vadesi yaklaşıyor', true);
+}
+$('debtNew').onclick = () => openDebt(null);
+$('dList').onclick = $('dUrg').onclick = e => { const r = e.target.closest('[data-d]'); if (r) openDetail(r.dataset.d); };
+$('dFType').onclick = e => { const b = e.target.closest('button'); if (!b) return; df.type = b.dataset.v; setSeg($('dFType'), ['all', 'alacak', 'verecek'].indexOf(df.type)); renderDebt(); };
+$('dFState').onclick = e => { const b = e.target.closest('button'); if (!b) return; df.state = b.dataset.v; setSeg($('dFState'), ['open', 'closed'].indexOf(df.state)); renderDebt(); };
+
 /* ---- Sekmeler ---- */
-const VIEWS = ['home', 'tx', 'ana', 'bud', 'inv'];
+const VIEWS = ['home', 'tx', 'ana', 'bud', 'inv', 'debt'];
 let view = 'home';
-function render() { ({ home: renderHome, tx: renderTx, ana: renderAna, bud: renderBud, inv: renderInv })[view](); }
+function render() { ({ home: renderHome, tx: renderTx, ana: renderAna, bud: renderBud, inv: renderInv, debt: renderDebt })[view](); }
 function go(v) {
   view = v; const i = VIEWS.indexOf(v);
   document.querySelectorAll('.view').forEach(el => { el.hidden = el.dataset.view !== v; });
   document.querySelectorAll('#nav button').forEach((b, j) => b.classList.toggle('on', j === i));
-  $('nav').style.setProperty('--i', i); $('fab').hidden = !(v === 'home' || v === 'tx' || v === 'inv');
+  $('nav').style.setProperty('--i', i); $('fab').hidden = !(v === 'home' || v === 'tx' || v === 'inv' || v === 'debt');
   window.scrollTo(0, 0); render();
 }
 
@@ -710,7 +929,7 @@ function openSheet(t) {
   $('sheetBg').classList.add('open'); $('sheet').classList.add('open');
   if (!t) setTimeout(() => $('sAmt').focus({ preventScroll: true }), 380);
 }
-function closeSheet() { $('sheetBg').classList.remove('open'); $('sheet').classList.remove('open'); $('invSheet').classList.remove('open'); document.activeElement && document.activeElement.blur(); }
+function closeSheet() { $('sheetBg').classList.remove('open'); $('sheet').classList.remove('open'); $('invSheet').classList.remove('open'); $('dSheet').classList.remove('open'); $('dDet').classList.remove('open'); document.activeElement && document.activeElement.blur(); }
 $('sSave').onclick = () => {
   const amount = parseMoney($('sAmt').value), date = $('sDate').value;
   if (!(amount > 0)) { toast('Önce tutarı gir', true); $('sAmt').focus(); return; }
@@ -731,7 +950,7 @@ $('bCsv').onclick = () => {
   const q = v => '"' + String(v).replace(/"/g, '""') + '"';
   download('gelir-gider.csv', 'text/csv;charset=utf-8', '\ufeff' + ['Tarih,Tür,Kategori,Tutar,Not', ...[...tx].sort((a, b) => a.date.localeCompare(b.date)).map(t => [t.date, t.type, t.category, t.amount, q(t.note)].join(','))].join('\n'));
 };
-$('bBackup').onclick = () => { download('gelir-gider-yedek.json', 'application/json', JSON.stringify({ v: 4, tx, inv, budget })); };
+$('bBackup').onclick = () => { download('gelir-gider-yedek.json', 'application/json', JSON.stringify({ v: 5, tx, inv, budget, debts })); };
 $('bRestore').onclick = () => $('file').click();
 $('file').onchange = e => {
   const file = e.target.files[0]; e.target.value = ''; if (!file) return;
@@ -745,6 +964,7 @@ $('file').onchange = e => {
       tx = ok; save();
       if (p && !Array.isArray(p)) {
         if (Array.isArray(p.inv)) { inv = normInv(p.inv); saveInv(); }
+        if (Array.isArray(p.debts)) { debts = cleanDebts(p.debts); saveD(); }
         if (p.budget) { budget = cleanBudget(p.budget); saveB(); }
       }
       render(); toast('Yedek yüklendi');
@@ -783,7 +1003,7 @@ function unlock() {
   $('lock').hidden = true; $('app').hidden = false;
   $('hello').textContent = 'Merhaba, ' + auth.name;
   $('hiSub').textContent = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
-  go('home');
+  go('home'); setTimeout(debtToast, 1300);
 }
 function lockNow() { if (!auth) return; step = 'enter'; closeSheet(); drawLock(); if (remaining() > 0) showWait(); }
 async function submit() {
@@ -812,8 +1032,8 @@ document.addEventListener('keydown', e => {
 });
 $('forgot').onclick = async () => {
   if (!(await ask('PIN\'i sıfırlamak için TÜM kayıtlar ve PIN silinecek. Devam edilsin mi?'))) return;
-  try { [KEY, INVKEY, BKEY, AKEY, LKEY].forEach(k => localStorage.removeItem(k)); } catch (e) {}
-  tx = []; inv = []; budget = cleanBudget(null); auth = null; step = 'new'; $('nameIn').value = ''; drawLock();
+  try { [KEY, INVKEY, BKEY, AKEY, LKEY, DKEY].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  tx = []; inv = []; debts = []; budget = cleanBudget(null); auth = null; step = 'new'; $('nameIn').value = ''; drawLock();
 };
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) hiddenAt = Date.now();
@@ -828,7 +1048,7 @@ $('icIn').innerHTML = ic('arrowDown', 18); $('icOut').innerHTML = ic('arrowUp', 
 $('aPrev').innerHTML = ic('chevL', 18); $('aNext').innerHTML = ic('chevR', 18);
 $('nav').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); };
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
-$('lockBtn').onclick = lockNow; $('fab').onclick = () => (view === 'inv' ? openInv() : openSheet(null)); $('txNew').onclick = () => openSheet(null);
+$('lockBtn').onclick = lockNow; $('fab').onclick = () => (view === 'inv' ? openInv() : view === 'debt' ? openDebt(null) : openSheet(null)); $('txNew').onclick = () => openSheet(null);
 $('hRecent').onclick = $('txList').onclick = e => { const r = e.target.closest('[data-id]'); if (r) openSheet(tx.find(t => String(t.id) === r.dataset.id)); };
 $('q').oninput = e => { f.q = e.target.value; renderTx(); };
 $('fType').onclick = e => { const b = e.target.closest('button'); if (!b) return; f.type = b.dataset.v; f.cat = 'all'; setSeg($('fType'), ['all', 'gelir', 'gider'].indexOf(f.type)); buildTxChips(); renderTx(); };
@@ -843,6 +1063,7 @@ $('bCats').onclick = async e => {
   const v = await limitDialog(c + ' aylık limiti (₺)', budget.cats[c]); if (v === undefined) return;
   if (v > 0) budget.cats[c] = v; else delete budget.cats[c]; saveB(); renderBud();
 };
+$('debtNew').innerHTML = ic('plus', 18) + 'Yeni'; $('dClose').innerHTML = ic('x', 18); $('dClose').onclick = closeSheet; $('ddClose').innerHTML = ic('x', 18); $('ddClose').onclick = closeSheet; $('icAl').innerHTML = ic('arrowDown', 18); $('icVe').innerHTML = ic('arrowUp', 18); attachMoney($('dAmt'), 2);
 $('invNew').innerHTML = ic('plus', 18) + 'Yeni'; $('invNew').onclick = () => openInv(); $('iClose').innerHTML = ic('x', 18); $('iClose').onclick = closeSheet; $('icInv').innerHTML = ic('trend', 18);
 attachMoney($('sAmt'), 2); attachMoney($('limIn'), 2); attachMoney($('iLot'), 6); attachMoney($('iPrice'), 4);
 buildTxChips();
